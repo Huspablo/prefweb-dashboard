@@ -2,9 +2,9 @@
   "dashboard": {
     "completedTasks": "Completed Tasks",
     "dailySales": "Daily Sales",
-    "performance": "Performance",
+    "prefwebStatus": "PrefWeb Status",
     "simpleTable": "Simple Table",
-    "totalShipments": "Total Shipments",
+    "performance": "Web Performance",
     "chartCategories": [
       "Accounts",
       "Purchases",
