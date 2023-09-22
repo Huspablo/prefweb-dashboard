@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="row">
-      <div class="mx-4 prefstatus">
+      <div class="mx-4 col-2 prefstatus">
         <prefstatus></prefstatus>
       </div>
     </div>
