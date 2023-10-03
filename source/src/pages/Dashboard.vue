@@ -1,41 +1,36 @@
 <template>
   <div>
     <div class="row">
+      <div class="mx-4 col-2 prefstatus">
+        <prefstatus :listaPrefwebs="prefwebs"></prefstatus>
+      </div>
+    </div>
+    <!-- <div class="row">
       <div class="col-12">
         <card type="chart">
           <template slot="header">
             <div class="row">
               <div class="col-sm-6">
-                <h5 class="card-category">{{$t('dashboard.totalShipments')}}</h5>
-                <h2 class="card-title">{{$t('dashboard.performance')}}</h2>
+                <h5 class="card-category">{{ $t('dashboard.performance') }}</h5>
+                <h2 class="card-title">{{ $t('dashboard.prefwebStatus') }}</h2>
               </div>
               <div class="col-sm-6">
-                <div class="btn-group btn-group-toggle"
-                     :class="isRTL ? 'float-left' : 'float-right'"
-                     data-toggle="buttons">
-                  <label v-for="(option, index) in bigLineChartCategories"
-                         :key="option"
-                         class="btn btn-sm btn-primary btn-simple"
-                         :class="{active: bigLineChart.activeIndex === index}"
-                         :id="index">
-                    <input type="radio"
-                           @click="initBigChart(index)"
-                           name="options" autocomplete="off"
-                           :checked="bigLineChart.activeIndex === index">
-                    {{option}}
+                <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                  <label v-for="(option, index) in bigLineChartCategories" :key="option"
+                    class="btn btn-sm btn-primary btn-simple" :class="{ active: bigLineChart.activeIndex === index }"
+                    :id="index">
+                    <input type="radio" @click="initBigChart(index)" name="options" autocomplete="off"
+                      :checked="bigLineChart.activeIndex === index">
+                    {{ option }}
                   </label>
                 </div>
               </div>
             </div>
           </template>
           <div class="chart-area">
-            <line-chart style="height: 100%"
-                        ref="bigChart"
-                        chart-id="big-line-chart"
-                        :chart-data="bigLineChart.chartData"
-                        :gradient-colors="bigLineChart.gradientColors"
-                        :gradient-stops="bigLineChart.gradientStops"
-                        :extra-options="bigLineChart.extraOptions">
+            <line-chart style="height: 100%" ref="bigChart" chart-id="big-line-chart" :chart-data="bigLineChart.chartData"
+              :gradient-colors="bigLineChart.gradientColors" :gradient-stops="bigLineChart.gradientStops"
+              :extra-options="bigLineChart.extraOptions">
             </line-chart>
           </div>
         </card>
@@ -45,16 +40,13 @@
       <div class="col-lg-4">
         <card type="chart">
           <template slot="header">
-            <h5 class="card-category">{{$t('dashboard.totalShipments')}}</h5>
+            <h5 class="card-category">{{ $t('dashboard.totalShipments') }}</h5>
             <h3 class="card-title"><i class="tim-icons icon-bell-55 text-primary "></i> 763,215</h3>
           </template>
           <div class="chart-area">
-            <line-chart style="height: 100%"
-                        chart-id="purple-line-chart"
-                        :chart-data="purpleLineChart.chartData"
-                        :gradient-colors="purpleLineChart.gradientColors"
-                        :gradient-stops="purpleLineChart.gradientStops"
-                        :extra-options="purpleLineChart.extraOptions">
+            <line-chart style="height: 100%" chart-id="purple-line-chart" :chart-data="purpleLineChart.chartData"
+              :gradient-colors="purpleLineChart.gradientColors" :gradient-stops="purpleLineChart.gradientStops"
+              :extra-options="purpleLineChart.extraOptions">
             </line-chart>
           </div>
         </card>
@@ -62,15 +54,12 @@
       <div class="col-lg-4">
         <card type="chart">
           <template slot="header">
-            <h5 class="card-category">{{$t('dashboard.dailySales')}}</h5>
+            <h5 class="card-category">{{ $t('dashboard.dailySales') }}</h5>
             <h3 class="card-title"><i class="tim-icons icon-delivery-fast text-info "></i> 3,500€</h3>
           </template>
           <div class="chart-area">
-            <bar-chart style="height: 100%"
-                       chart-id="blue-bar-chart"
-                       :chart-data="blueBarChart.chartData"
-                       :gradient-stops="blueBarChart.gradientStops"
-                       :extra-options="blueBarChart.extraOptions">
+            <bar-chart style="height: 100%" chart-id="blue-bar-chart" :chart-data="blueBarChart.chartData"
+              :gradient-stops="blueBarChart.gradientStops" :extra-options="blueBarChart.extraOptions">
             </bar-chart>
           </div>
         </card>
@@ -78,15 +67,12 @@
       <div class="col-lg-4">
         <card type="chart">
           <template slot="header">
-            <h5 class="card-category">{{$t('dashboard.completedTasks')}}</h5>
+            <h5 class="card-category">{{ $t('dashboard.completedTasks') }}</h5>
             <h3 class="card-title"><i class="tim-icons icon-send text-success "></i> 12,100K</h3>
           </template>
           <div class="chart-area">
-            <line-chart style="height: 100%"
-                        chart-id="green-line-chart"
-                        :chart-data=" orangeLineChart.chartData"
-                        :gradient-stops=" orangeLineChart.gradientStops"
-                        :extra-options=" orangeLineChart.extraOptions">
+            <line-chart style="height: 100%" chart-id="green-line-chart" :chart-data="orangeLineChart.chartData"
+              :gradient-stops="orangeLineChart.gradientStops" :extra-options="orangeLineChart.extraOptions">
             </line-chart>
           </div>
         </card>
@@ -94,194 +80,170 @@
     </div>
     <div class="row">
       <div class="col-lg-6 col-md-12">
-        <!--<card type="tasks">
+        <card type="tasks">
           <template slot="header">
-            <h6 class="title d-inline">{{$t('dashboard.tasks', {count: 5})}}</h6>
-            <p class="card-category d-inline">{{$t('dashboard.today')}}</p>
-            <base-dropdown menu-on-right=""
-                           tag="div"
-                           title-classes="btn btn-link btn-icon"
-                           aria-label="Settings menu"
-                           :class="{'float-left': isRTL}">
+            <h6 class="title d-inline">{{ $t('dashboard.tasks', { count: 5 }) }}</h6>
+            <p class="card-category d-inline">{{ $t('dashboard.today') }}</p>
+            <base-dropdown menu-on-right="" tag="div" title-classes="btn btn-link btn-icon" aria-label="Settings menu">
               <i slot="title" class="tim-icons icon-settings-gear-63"></i>
-              <a class="dropdown-item" href="#pablo">{{$t('dashboard.dropdown.action')}}</a>
-              <a class="dropdown-item" href="#pablo">{{$t('dashboard.dropdown.anotherAction')}}</a>
-              <a class="dropdown-item" href="#pablo">{{$t('dashboard.dropdown.somethingElse')}}</a>
+              <a class="dropdown-item" href="#pablo">{{ $t('dashboard.dropdown.action') }}</a>
+              <a class="dropdown-item" href="#pablo">{{ $t('dashboard.dropdown.anotherAction') }}</a>
+              <a class="dropdown-item" href="#pablo">{{ $t('dashboard.dropdown.somethingElse') }}</a>
             </base-dropdown>
           </template>
           <div class="table-full-width table-responsive">
             <task-list></task-list>
           </div>
-        </card> -->
+        </card>
       </div>
       <div class="col-lg-6 col-md-12">
-        <!--<card class="card">
-          <h4 slot="header" class="card-title">{{$t('dashboard.simpleTable')}}</h4>
+        <card class="card">
+          <h4 slot="header" class="card-title">{{ $t('dashboard.simpleTable') }}</h4>
           <div class="table-responsive">
             <user-table></user-table>
           </div>
-        </card> -->
+        </card>
       </div>
-    </div>
+    </div> -->
   </div>
 </template>
 <script>
-  import LineChart from '@/components/Charts/LineChart';
-  import BarChart from '@/components/Charts/BarChart';
-  import * as chartConfigs from '@/components/Charts/config';
-  import TaskList from './Dashboard/TaskList';
-  import UserTable from './Dashboard/UserTable';
-  import config from '@/config';
-  //import datadash from '../accesoBD';
+import LineChart from '@/components/Charts/LineChart';
+import BarChart from '@/components/Charts/BarChart';
+import * as chartConfigs from '@/components/Charts/config';
+import TaskList from './Dashboard/TaskList';
+import UserTable from './Dashboard/UserTable';
+import config from '@/config';
+import prefstatus from '@/components/Cards/PrefStatus'
+//import datadash from '../accesoBD';
 
-  export default {
-    components: {
-      LineChart,
-      BarChart,
-      TaskList,
-      UserTable
-    },
-    
-    // Aqui van los datos del primer dashboard
-    data() {
-      let data1 = [120, 30, 20, 40, 55, 88, 60, 20, 29, 100, 110,];
-      let data2 = [20, 130, 10, 140, 55, 38, 20, 10, 9, 100, 20,];
-      let data3 = [110, 130, 120, 40, 35, 30, 70, 80, 90, 100, 110,];
-      return {
-        bigLineChart: {
-          allData: [
-           data1,
-           data2,
-           data3
-          ],
-          activeIndex: 0,
-          chartData: {
-            datasets: [{ }],
-            labels: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'],
-          },
-          extraOptions: chartConfigs.purpleChartOptions,
-          gradientColors: config.colors.primaryGradient,
-          gradientStops: [1, 0.4, 0],
-          categories: []
-        },
-        purpleLineChart: {
-          extraOptions: chartConfigs.purpleChartOptions,
-          chartData: {
-            labels: ['JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'],
-            datasets: [{
-              label: "Data",
-              fill: true,
-              borderColor: config.colors.primary,
-              borderWidth: 2,
-              borderDash: [],
-              borderDashOffset: 0.0,
-              pointBackgroundColor: config.colors.primary,
-              pointBorderColor: 'rgba(255,255,255,0)',
-              pointHoverBackgroundColor: config.colors.primary,
-              pointBorderWidth: 20,
-              pointHoverRadius: 4,
-              pointHoverBorderWidth: 15,
-              pointRadius: 4,
-              data: [80, 100, 70, 80, 120, 80],
-            }]
-          },
-          gradientColors: config.colors.primaryGradient,
-          gradientStops: [1, 0.2, 0],
-        },
-         orangeLineChart: {
-          extraOptions: chartConfigs.greenChartOptions,
-          chartData: {
-            labels: ['JUL', 'AUG', 'SEP', 'OCT', 'NOV'],
-            datasets: [{
-              label: "My First dataset",
-              fill: true,
-              borderColor: config.colors.danger,
-              borderWidth: 2,
-              borderDash: [],
-              borderDashOffset: 0.0,
-              pointBackgroundColor: config.colors.danger,
-              pointBorderColor: 'rgba(255,255,255,0)',
-              pointHoverBackgroundColor: config.colors.danger,
-              pointBorderWidth: 20,
-              pointHoverRadius: 4,
-              pointHoverBorderWidth: 15,
-              pointRadius: 4,
-              data: [90, 27, 60, 12, 80],
-            }]
-          },
-          gradientColors: ['rgba(255, 120, 0, 0.15)', 'rgba(255,134,20,0.0)', 'rgba(255,100,10,0)'],
-          gradientStops: [1, 0.4, 0],
-        },
-        blueBarChart: {
-          extraOptions: chartConfigs.barChartOptions,
-          chartData: {
-            labels: ['USA', 'GER', 'AUS', 'UK', 'RO', 'BR'],
-            datasets: [{
-              label: "Countries",
-              fill: true,
-              borderColor: config.colors.info,
-              borderWidth: 2,
-              borderDash: [],
-              borderDashOffset: 0.0,
-              data: [53, 20, 10, 80, 100, 45],
-            }]
-          },
-          gradientColors: config.colors.primaryGradient,
-          gradientStops: [1, 0.4, 0],
-        }
-      }
-    },
-    computed: {
-      enableRTL() {
-        return this.$route.query.enableRTL;
-      },
-      isRTL() {
-        return this.$rtl.isRTL;
-      },
-      bigLineChartCategories() {
-        return this.$t('dashboard.chartCategories');
-      }
-    },
-    methods: {
-      initBigChart(index) {
-        let chartData = {
-          datasets: [{
-            fill: true,
-            borderColor: config.colors.primary,
-            borderWidth: 2,
-            borderDash: [],
-            borderDashOffset: 0.0,
-            pointBackgroundColor: config.colors.primary,
-            pointBorderColor: 'rgba(255,255,255,0)',
-            pointHoverBackgroundColor: config.colors.primary,
-            pointBorderWidth: 20,
-            pointHoverRadius: 4,
-            pointHoverBorderWidth: 15,
-            pointRadius: 4,
-            data: this.bigLineChart.allData[index]
-          }],
-          labels: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'],
-        }
-        this.$refs.bigChart.updateGradients(chartData);
-        this.bigLineChart.chartData = chartData;
-        this.bigLineChart.activeIndex = index;
-      }
-    },
-    mounted() {
-      this.i18n = this.$i18n;
-      if (this.enableRTL) {
-        this.i18n.locale = 'ar';
-        this.$rtl.enableRTL();
-      }
-      this.initBigChart(0);
-    },
-    beforeDestroy() {
-      if (this.$rtl.isRTL) {
-        this.i18n.locale = 'en';
-        this.$rtl.disableRTL();
-      }
+export default {
+  components: {
+    LineChart,
+    BarChart,
+    TaskList,
+    UserTable,
+    prefstatus
+  },
+
+  // Aqui van los datos del primer dashboard
+  data() {
+    return {
+      urls: ["https://stg.prefweb.com/Regicarp/PrefWeb/api/health", "https://pc-psegarra.prefnet.net/PrefWeb/api/health", "https://stg.prefweb.com/Solven/PrefWeb/api/health", "https://stg.prefweb.com/EGE/PrefWeb/api/health", "https://stg.prefweb.com/Windoor/PrefWeb/api/health", "https://stg.prefweb.com/Aradas/PrefWeb/api/health", "https://stg.prefweb.com/ePrefAnicolor/PrefWeb/api/health", "https://stg.prefweb.com/Diquigiovanni/PrefWeb/api/health", "https://stg.prefweb.com/ePrefDVP/PrefWeb/api/health", "https://stg.prefweb.com/Global/PrefWeb/api/health", "https://stg.prefweb.com/Incerco/PrefWeb/api/health", "https://stg.prefweb.com/VicenteVila/PrefWeb/api/health", "https://stg.prefweb.com/Cesur/PrefWeb/api/health", "https://stg.prefweb.com/Brisa/PrefWeb/api/health", "https://stg.prefweb.com/Fenestra/PrefWeb/api/health", "https://stg.prefweb.com/FinestraItalia/PrefWeb/api/health", "https://stg.prefweb.com/ePrefMetalBrasil/PrefWeb/api/health", "https://stg.prefweb.com/Alueurope/PrefWeb/api/health", "https://stg.prefweb.com/AllWeather/PrefWeb/api/health", "https://stg.prefweb.com/Perfil10/PrefWeb/api/health", "https://stg.prefweb.com/Ampuero/PrefWeb/api/health", "https://stg.prefweb.com/HSF/PrefWeb/api/health", "https://stg.prefweb.com/Ideal/PrefWeb/api/health", "https://stg.prefweb.com/RotoiAluvision/PrefWeb/api/health", "https://stg.prefweb.com/Alsaplas/PrefWeb/api/health", "https://stg.prefweb.com/Hoco/PrefWeb/api/health", "https://stg.prefweb.com/SistemasRQ/PrefWeb/api/health", "https://stg.prefweb.com/ePrefExtrugasa/PrefWeb/api/health", "https://stg.prefweb.com/Cibic/PrefWeb/api/health", "https://stg.prefweb.com/Construal/PrefWeb/api/health", "https://stg.prefweb.com/Sumum/PrefWeb/api/health", "https://stg.prefweb.com/SumumSur/PrefWeb/api/health", "https://stg.prefweb.com/MisVentanas/PrefWeb/api/health", "https://stg.prefweb.com/PersianasGarraf/PrefWeb/api/health", "https://stg.prefweb.com/Vetelsa/PrefWeb/api/health", "https://stg.prefweb.com/Buchplast/PrefWeb/api/health", "https://stg.prefweb.com/Valehi/PrefWeb/api/health", "https://stg.prefweb.com/LeroyGrupoMJ/PrefWeb/api/health", "https://stg.prefweb.com/CMPerfiles/PrefWeb/api/health", "https://stg.prefweb.com/Venluz/PrefWeb/api/health", "https://stg.prefweb.com/Catersa/PrefWeb/api/health", "https://stg.prefweb.com/IndustriasTorres/PrefWeb/api/health", "https://stg.prefweb.com/PanelDesign/PrefWeb/api/health", "https://stg.prefweb.com/Lumvi/PrefWeb/api/health", "https://stg.prefweb.com/Inrialsa/PrefWeb/api/health", "https://stg.prefweb.com/LeroyPVCMadrid/PrefWeb/api/health", "https://stg.prefweb.com/ePrefVidriocar/PrefWeb/api/health", "https://stg.prefweb.com/CAAP/PrefWeb/api/health", "https://stg.prefweb.com/Baltic/PrefWeb/api/health", "https://stg.prefweb.com/IdealHolz/PrefWeb/api/health", "https://stg.prefweb.com/ePrefAlugom/PrefWeb/api/health", "https://stg.prefweb.com/NazanAluminium/PrefWeb/api/health", "https://stg.prefweb.com/CidadePVC/PrefWeb/api/health", "https://stg.prefweb.com/ePrefExlabesa/PrefWeb/api/health", "https://stg.prefweb.com/SecoPVC/PrefWeb/api/health", "https://stg.prefweb.com/Aludoors/PrefWeb/api/health", "https://stg.prefweb.com/NazanDoors/PrefWeb/api/health", "https://stg.prefweb.com/ePrefStrugal/PrefWeb/api/health", "https://stg.prefweb.com/WnD/PrefWeb/api/health", "https://stg.prefweb.com/ePrefExtrusionesMetalicas/PrefWeb/api/health", "https://stg.prefweb.com/Waku/PrefWeb/api/health", "https://stg.prefweb.com/Plasto/PrefWeb/api/health", "https://stg.prefweb.com/CuprumPlusProfesional/PrefWeb/api/health", "https://stg.prefweb.com/NazanPVC/PrefWeb/api/health", "https://stg.prefweb.com/Intelivent/PrefWeb/api/health", "https://stg.prefweb.com/Emergial/PrefWeb/api/health", "https://stg.prefweb.com/ePrefAlcar/PrefWeb/api/health", "https://stg.prefweb.com/SucroalSolven/PrefWeb/api/health", "https://stg.prefweb.com/ePrefWolff/PrefWeb/api/health", "https://stg.prefweb.com/Buch1900_Bauhaus/PrefWeb/api/health", "https://stg.prefweb.com/Bazze/PrefWeb/api/health", "https://stg.prefweb.com/Nurith/PrefWeb/api/health", "https://stg.prefweb.com/Venakal/PrefWeb/api/health", "https://stg.prefweb.com/SucroalBrico/PrefWeb/api/health", "https://stg.prefweb.com/ShineWindows/PrefWeb/api/health", "https://stg.prefweb.com/KTK/PrefWeb/api/health", "https://stg.prefweb.com/Atlantic/PrefWeb/api/health", "https://stg.prefweb.com/Gradhermetic/PrefWeb/api/health", "https://stg.prefweb.com/Hicoa/PrefWeb/api/health", "https://stg.prefweb.com/ePrefBrasil/PrefWeb/api/health", "https://stg.prefweb.com/E3WS/PrefWeb/api/health", "https://stg.prefweb.com/ePrefRotoBrasil/PrefWeb/api/health", "https://stg.prefweb.com/ePrefRehauBrasil/PrefWeb/api/health", "https://stg.prefweb.com/Allwindows/PrefWeb/api/health", "https://stg.prefweb.com/ePrefAlzaga/PrefWeb/api/health", "https://stg.prefweb.com/ePrefDimexWinhouse/PrefWeb/api/health", "https://stg.prefweb.com/AdisaPVC/PrefWeb/api/health", "https://stg.prefweb.com/ePrefKommerlingBrasil/PrefWeb/api/health", "https://stg.prefweb.com/IWC/PrefWeb/api/health", "https://stg.prefweb.com/DEL/PrefWeb/api/health", "https://stg.prefweb.com/DSCaixilharia/PrefWeb/api/health", "https://stg.prefweb.com/Heroal/PrefWeb/api/health", "https://stg.prefweb.com/Klipervip/PrefWeb/api/health", "https://stg.prefweb.com/DemoFactoryPD/PrefWeb/api/health", "https://stg.prefweb.com/GCInfissi/PrefWeb/api/health", "https://stg.prefweb.com/ePrefHeroal/PrefWeb/api/health", "https://stg.prefweb.com/PVCProfilplast/PrefWeb/api/health", "https://stg.prefweb.com/AlucampValentia/PrefWeb/api/health", "https://stg.prefweb.com/Fossati/PrefWeb/api/health", "https://stg.prefweb.com/Waldenmaier/PrefWeb/api/health", "https://stg.prefweb.com/Beymetal/PrefWeb/api/health", "https://stg.prefweb.com/ePrefCortizo/PrefWeb/api/health", "https://stg.prefweb.com/Alunext/PrefWeb/api/health", "https://stg.prefweb.com/Hogarven/PrefWeb/api/health"],
+      prefwebs: [],
+      animationDelay: 100,
+      errorCount: 0,
+      successCount: 0
     }
-  };
+  },
+  created() {
+    this.sortUrlsByName();
+    // this.urls.reverse();
+    this.fillPrefwebs();
+    setInterval(this.obtenerStatus, 11000);
+  },
+
+  methods: {
+    sortUrlsByName() {
+      this.urls.sort((a, b) => {
+        const appNameA = this.aplicacionFromUrl(a).toUpperCase();
+        const appNameB = this.aplicacionFromUrl(b).toUpperCase();
+
+        if (appNameA < appNameB) return -1;
+        if (appNameA > appNameB) return 1;
+        return 0;
+      });
+    },
+
+    aplicacionFromUrl(url) {
+      const parts = url.split('/');
+      return parts[3];
+    },
+
+    fillPrefwebs() {
+      this.urls.forEach(async (url, index) => {
+        var prefweb = {
+          url: "",
+          name: "",
+          healthy: "",
+          color: "grey",
+          animate: false
+        };
+
+        prefweb.url = url;
+        prefweb.name = this.aplicacionFromUrl(url);
+
+        try {
+          const response = await fetch(prefweb.url);
+
+          if (response.ok) {
+            prefweb.healthy = "Éxito";
+            prefweb.color = "green";
+            this.successCount++;
+          } else {
+            prefweb.healthy = "Error";
+            prefweb.color = "red";
+            this.errorCount++;
+          }
+        } catch (error) {
+          prefweb.healthy = "Error";
+          prefweb.color = "red";
+          console.error('Error al obtener status:', error);
+          this.errorCount++;
+        }
+
+        setTimeout(() => {
+          this.prefwebs.push(prefweb);
+          // Animation
+          prefweb.animate = true;
+        }, index * this.animationDelay);
+      });
+    },
+
+
+    async obtenerStatus() {
+      try {
+        const exitos = [];
+        const errores = [];
+
+        await Promise.all(this.prefwebs.map(async (prefweb) => {
+          try {
+            const response = await fetch(prefweb.url);
+            if (response.ok) {
+              prefweb.healthy = "Éxito";
+              prefweb.color = "green";
+              exitos.push(prefweb);
+            } else {
+              prefweb.healthy = "Error";
+              prefweb.color = "red";
+              errores.push(prefweb);
+            }
+          } catch (error) {
+            prefweb.healthy = "Error";
+            prefweb.color = "red";
+            errores.push(prefweb);
+          }
+        }));
+
+        errores.sort((a, b) => a.name.localeCompare(b.name));
+        exitos.sort((a, b) => a.name.localeCompare(b.name));
+
+        this.prefwebs = errores.concat(exitos);
+
+        this.prefwebs.forEach((prefweb, index) => {
+          setTimeout(() => {
+            prefweb.animate = true;
+          }, index * this.animationDelay);
+        });
+      } catch (error) {
+        console.error('Error al obtener status:', error);
+      }
+    },
+
+    openNewWindow(url) {
+      const landing_url = url.replace('/api/health', '');
+      window.open(landing_url, '_blank');
+    }
+  }
+};
 </script>
-<style>
-</style>
