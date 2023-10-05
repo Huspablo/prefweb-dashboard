@@ -1,10 +1,10 @@
 <template>
   <div>
     <div class="row">
-      <div class="mx-4 col-2 prefstatus">
+      <div class="mx-4 col-2 mt-2 prefstatus">
         <prefstatus :listaPrefwebs="prefwebs"></prefstatus>
       </div>
-      <div class="mx-4 col-4 prefgraph">
+      <div class="mx-4 col-4 mt-2 prefgraph">
         <prefgraph :errorCount="errorCount" :successCount="successCount"></prefgraph>
       </div>
     </div>

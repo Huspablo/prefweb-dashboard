@@ -7,7 +7,7 @@
         </div>
     </div>
 </template>
-  
+
 <script>
 import { Chart } from 'chart.js';
 import 'chartjs-plugin-labels';
@@ -26,14 +26,20 @@ export default {
         window.removeEventListener('resize', this.renderChart);
     },
     methods: {
-        renderChart() {
+        colorCharts() {
             const ctx = this.$refs.chartCanvas.getContext('2d');
             const gradient_success = ctx.createLinearGradient(0, 0, 0, 1500);
             const gradient_error = ctx.createLinearGradient(0, 0, 0, 900);
             gradient_success.addColorStop(0, '#37c786');
-            gradient_success.addColorStop(1, '#26ff4e');
+            gradient_success.addColorStop(1, '#26ff4f');
             gradient_error.addColorStop(0, '#ff2e00');
             gradient_error.addColorStop(1, '#ff4800');
+
+            return { gradient_success, gradient_error };
+        },
+        instanceChart() {
+            const ctx = this.$refs.chartCanvas.getContext('2d');
+            const { gradient_success, gradient_error } = this.colorCharts();
             this.chartInstance = new Chart(ctx, {
                 type: 'doughnut',
                 data: {
@@ -60,7 +66,7 @@ export default {
                         labels: {
                             fontColor: '#fff',
                             fontSize: 18,
-                            fontFamily: '"Poppins"'
+                            fontFamily: '"Poppins"',
                         }
                     },
                     plugins: {
@@ -70,7 +76,7 @@ export default {
                             fontSize: 24,
                             fontStyle: 'bold',
                             fontColor: '#000',
-                            fontFamily: '"Poppins"'
+                            fontFamily: '"Poppins"',
                         }
                     },
                     tooltips: {
@@ -81,6 +87,11 @@ export default {
                     }
                 }
             });
+            
+            return this.chartInstance;
+        },
+        renderChart() {
+            this.instanceChart(); 
         },
         updateChart() {
             if (this.chartInstance) {

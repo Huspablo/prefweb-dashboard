@@ -1,125 +1,125 @@
 {
   "dashboard": {
-    "tareascompletadas": "Tareas Completadas",
-    "ventasdiarias": "Ventas diarias",
-    "rendimiento": "Rendimiento",
-    "tablasimple": "Tabla Simple",
-    "encargostotales": "Encargos Totales",
-    "cuadrocategorias": [
-      "Cuentas",
-      "Compras",
-      "Sesiones"
+    "completedTasks": "المهام المكتملة",
+    "dailySales": "المبيعات اليومية",
+    "performance": "أداء",
+    "simpleTable": "جدول بسيط",
+    "totalShipments": "مجموع الشحنات",
+    "chartCategories": [
+      "حسابات",
+      "المشتريات",
+      "جلسات"
     ],
-    "tareas": "Tareas({count})",
-    "hoy": "Hoy",
+    "tasks": "تتبع",
+    "today": "اليوم",
     "dropdown": {
-      "action": "Action",
-      "anotherAction": "Another Action",
-      "somethingElse": "Something else"
+      "action": "عمل",
+      "anotherAction": "عمل آخر",
+      "somethingElse": "شيء آخر هنا"
     },
     "usersTable": {
-      "title": "Simple Table",
+      "title": "جدول بسيط",
       "columns": [
-        "Name",
-        "Country",
-        "City",
-        "Salary"
+        "اسم",
+        "بلد",
+        "مدينة",
+        "راتب"
       ],
       "data": [
         {
           "id": 1,
-          "name": "Dakota Rice",
-          "salary": "$36.738",
-          "country": "Niger",
-          "city": "Oud-Turnhout"
+          "اسم": "رايس داكوتا",
+          "راتب": "$36.738",
+          "بلد": "النيجر",
+          "مدينة": "العود-تورنهاوت"
         },
         {
           "id": 2,
-          "name": "Minerva Hooper",
-          "salary": "$23,789",
-          "country": "Curaçao",
-          "city": "Sinaai-Waas"
+          "اسم": "مينيرفا هوبر",
+          "راتب": "$23,789",
+          "بلد": "كوراساو",
+          "مدينة": "Sinaai-واس"
         },
         {
           "id": 3,
-          "name": "Sage Rodriguez",
-          "salary": "$56,142",
-          "country": "Netherlands",
-          "city": "Baileux"
+          "اسم": "سيج رودريجيز",
+          "راتب": "$56,142",
+          "بلد": "هولندا",
+          "مدينة": "بايلي"
         },
         {
           "id": 4,
-          "name": "Philip Chaney",
-          "salary": "$38,735",
-          "country": "Korea, South",
-          "city": "Overland Park"
+          "اسم": "فيليب شانيه",
+          "راتب": "$38,735",
+          "بلد": "كوريا، جنوب",
+          "مدينة": "اوفرلاند بارك"
         },
         {
           "id": 5,
-          "name": "Doris Greene",
-          "salary": "$63,542",
-          "country": "Malawi",
-          "city": "Feldkirchen in Kärnten"
+          "اسم": "دوريس غرين",
+          "راتب": "$63,542",
+          "بلد": "مالاوي",
+          "مدينة": "المنع"
         },
         {
           "id": 6,
-          "name": "Mason Porter",
-          "salary": "$98,615",
-          "country": "Chile",
-          "city": "Gloucester"
+          "اسم": "ميسون بورتر",
+          "راتب": "$98,615",
+          "بلد": "تشيلي",
+          "مدينة": "غلوستر"
         },
         {
           "id": 7,
-          "name": "Jon Porter",
-          "salary": "$78,615",
-          "country": "Portugal",
-          "city": "Gloucester"
+          "اسم": "جون بورتر",
+          "راتب": "$78,615",
+          "بلد": "البرتغال",
+          "مدينة": "غلوستر"
         }
       ]
     },
     "taskList": [
       {
-        "title": "Update the Documentation",
-        "description": "Dwuamish Head, Seattle, WA 8:47 AM",
+        "title": "مركز معالجة موقع محور",
+        "description": "نص آخر هناالوثائق",
         "done": false
       },
       {
-        "title": "GDPR Compliance",
-        "description": "The GDPR is a regulation that requires businesses to protect the personal data and privacy of Europe citizens for transactions that occur within EU member states.",
+        "title": "لامتثال GDPR",
+        "description": "الناتج المحلي الإجمالي هو نظام يتطلب من الشركات حماية البيانات الشخصية والخصوصية لمواطني أوروبا بالنسبة للمعاملات التي تتم داخل الدول الأعضاء في الاتحاد الأوروبي.",
         "done": true
       },
       {
-        "title": "Solve the issues",
-        "description": "Fifty percent of all respondents said they would be more likely to shop at a company",
+        "title": "القضاياالقضايا",
+        "description": "سيكونونقال 50٪ من جميع المستجيبين أنهم سيكونون أكثر عرضة للتسوق في شركة",
         "done": false
       },
       {
-        "title": "Release v2.0.0",
-        "description": "Ra Ave SW, Seattle, WA 98116, SUA 11:19 AM",
+        "title": "تصدير الملفات التي تمت معالجتها",
+        "description": "كما يبين التقرير أن المستهلكين لن يغفروا شركة بسهولة بمجرد حدوث خرق يعرض بياناتهم الشخصية.",
         "done": false
       },
       {
-        "title": "Export the processed files",
-        "description": "The report also shows that consumers will not easily forgive a company once a breach exposing their personal data occurs.",
+        "title": "الوصول إلى عملية التصدير",
+        "description": "سياسة السيء إنطلاق في قبل, مساعدة والمانيا أخذ قد. بل أما أمام ماشاء الشتاء،, تكاليف الإقتصادي بـ حين. ٣٠ يتعلّق للإتحاد ولم, وتم هناك مدينة بتحدّي إذ, كان بل عمل",
         "done": false
       },
       {
-        "title": "Arival at export process",
-        "description": "Capitol Hill, Seattle, WA 12:34 AM",
+        "title": "الافراج عن v2.0.0",
+        "description": "عن رئيس طوكيو البولندي لمّ, مايو مرجع وباءت قبل هو, تسمّى الطريق الإقتصادي ذات أن. لغات الإطلاق الفرنسية دار ان, بين بتخصيص الساحة اقتصادية أم. و الآخ",
         "done": false
       }
     ]
   },
   "sidebar": {
-    "title": "Preference",
-    "shortTitle": "PRF",
-    "dashboard": "dashboard",
-    "icons": "Icons",
-    "maps": "Maps",
-    "notifications": "Notifications",
-    "userProfile": "User Profile",
-    "tableList": "Table List",
-    "typography": "Typography",
-    "rtlSupport": "RTL Support"
+    "title": "توقيت الإبداعية",
+    "shortTitle": "ط م",
+    "dashboard": "لوحة القيادة",
+    "icons": "الرموز",
+    "maps": "خرائط",
+    "notifications": "إخطارات",
+    "userProfile": "ملف تعريفي للمستخدم",
+    "tableList": "قائمة الجدول",
+    "typography": "طباعة",
+    "rtlSupport": "دعم RTL"
   }
 }

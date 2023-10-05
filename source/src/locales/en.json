@@ -2,9 +2,9 @@
   "dashboard": {
     "completedTasks": "Completed Tasks",
     "dailySales": "Daily Sales",
-    "prefwebStatus": "PrefWeb Status",
+    "performance": "Performance",
     "simpleTable": "Simple Table",
-    "performance": "Web Performance",
+    "totalShipments": "Total Shipments",
     "chartCategories": [
       "Accounts",
       "Purchases",
@@ -111,14 +111,15 @@
     ]
   },
   "sidebar": {
-    "title": "Preference",
-    "shortTitle": "PRF",
+    "title": "Creative Tim",
+    "shortTitle": "CT",
     "dashboard": "dashboard",
     "icons": "Icons",
     "maps": "Maps",
     "notifications": "Notifications",
     "userProfile": "User Profile",
     "tableList": "Table List",
-    "typography": "Typography"
+    "typography": "Typography",
+    "rtlSupport": "RTL Support"
   }
 }
