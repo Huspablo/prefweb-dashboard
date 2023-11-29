@@ -1,9 +1,9 @@
 <template>
-    <div class="text-center rounded mr-2 cursor-pointer box-animation fs-2"
+    <div class="text-center rounded cursor-pointer box-animation fs-2"
          :class="{
            'status_color': true,
            'grey': prefweb.healthy === 'Not Tested',
-           'green': prefweb.healthy === 'Éxito',
+           'green': prefweb.healthy === 'Success',
            'red': prefweb.healthy === 'Error',
            'animate-entry': prefweb.animate
          }"

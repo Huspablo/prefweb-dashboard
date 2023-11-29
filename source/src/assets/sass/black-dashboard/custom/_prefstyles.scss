@@ -1,3 +1,5 @@
+// Preference PrefWeb Status Dashboard Component
+
 .prefstatus {
   min-height: calc(100vh - 180px);
   min-width: 300px;
@@ -15,10 +17,6 @@
 
   .fs-2 {
     font-size: larger;
-  }
-
-  .cursor-pointer {
-    cursor: pointer;
   }
 
   .animate-entry {
@@ -77,8 +75,8 @@
   }
 
   .green {
-    background: rgb(55,199,134);
-background: linear-gradient(90deg, rgba(55,199,134,1) 0%, rgba(70,215,133,1) 50%, rgba(110,255,137,1) 100%);
+    background: rgb(55, 199, 134);
+    background: linear-gradient(90deg, rgba(55, 199, 134, 1) 0%, rgba(70, 215, 133, 1) 50%, rgba(110, 255, 137, 1) 100%);
     color: $black;
     opacity: .85;
   }
@@ -103,7 +101,6 @@ background: linear-gradient(90deg, rgba(55,199,134,1) 0%, rgba(70,215,133,1) 50%
     }
   }
 
-
   .url-box {
     overflow: hidden;
     white-space: nowrap;
@@ -118,6 +115,8 @@ background: linear-gradient(90deg, rgba(55,199,134,1) 0%, rgba(70,215,133,1) 50%
   }
 }
 
+// Preference PrefGraph Dashboard Component
+
 .prefgraph {
   max-height: calc(50vh - 100px);
   min-width: 300px;
@@ -129,10 +128,108 @@ background: linear-gradient(90deg, rgba(55,199,134,1) 0%, rgba(70,215,133,1) 50%
   height: calc(50vh - 200px);
 }
 
-canvas {
-  font-family: 'Poppins', sans-serif;
-}
-
 .green-icon {
   color: $green;
+}
+
+// Preference PrefNotifications Dashboard Component
+
+.prefnotifications {
+  min-height: calc(50vh - 130px);
+  padding: 15px;
+  background-color: $prefcardcol;
+}
+
+.red-icon {
+  color: $danger-states;
+}
+
+.white-line {
+  background-color: $white;
+}
+
+.alert-list {
+  max-height: calc(50vh - 220px);
+  overflow: auto;
+}
+
+.prefalert {
+  padding: 10px;
+  margin-bottom: 15px;
+}
+
+.prefalert-danger {
+  border: solid 2px $danger;
+  color: $danger;
+  background: rgba($danger, .1);
+}
+
+.prefalert-warning {
+  border: solid 2px $warning;
+  color: $warning;
+  background: rgba($warning, .1);
+}
+
+.prefalert-success {
+  border: solid 2px $success-states;
+  color: $success-states;
+  background: rgba($success-states, .1);
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.5s;
+}
+
+.fade-enter,
+.fade-leave-to {
+  opacity: 0;
+}
+
+// Preference PrefData Dashboard Component
+
+.prefdata {
+  max-height: calc(50vh - 100px);
+  min-width: 300px;
+  padding: 15px;
+  background-color: $prefcardcol;
+}
+
+.blue-icon {
+  color: $blue;
+}
+
+//Notifications icon NotificationsDropdown
+
+.notification-list {
+  position: absolute;
+  top: 60%;
+  right: 0%;
+  margin: 20px;
+  padding: 10px;
+  background-color: $card-stats-gray;
+  width: max-content;
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.close-button {
+  border: none;
+  background-color: $orange;
+}
+
+.icon-font-20 {
+  font-size: 20px !important;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.font-size-x-large {
+  font-size: large;
+}
+
+.text-red{
+  color: red !important;
 }

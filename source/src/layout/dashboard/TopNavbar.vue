@@ -1,26 +1,18 @@
 <template>
-  <nav class="navbar navbar-expand-lg navbar-absolute"
-       :class="{'bg-white': showMenu, 'navbar-transparent': !showMenu}">
+  <nav class="navbar navbar-expand-lg navbar-absolute" :class="{ 'bg-white': showMenu, 'navbar-transparent': !showMenu }">
     <div class="container-fluid">
       <div class="navbar-wrapper">
-        <div class="navbar-toggle d-inline" :class="{toggled: $sidebar.showSidebar}">
-          <button type="button"
-                  class="navbar-toggler"
-                  aria-label="Navbar toggle button"
-                  @click="toggleSidebar">
+        <div class="navbar-toggle d-inline" :class="{ toggled: $sidebar.showSidebar }">
+          <button type="button" class="navbar-toggler" aria-label="Navbar toggle button" @click="toggleSidebar">
             <span class="navbar-toggler-bar bar1"></span>
             <span class="navbar-toggler-bar bar2"></span>
             <span class="navbar-toggler-bar bar3"></span>
           </button>
         </div>
-        <a class="navbar-brand" href="#pablo">{{routeName}}</a>
+        <a class="navbar-brand" href="#pablo">{{ routeName }}</a>
       </div>
-      <button class="navbar-toggler" type="button"
-              @click="toggleMenu"
-              data-toggle="collapse"
-              data-target="#navigation"
-              aria-controls="navigation-index"
-              aria-label="Toggle navigation">
+      <button class="navbar-toggler" type="button" @click="toggleMenu" data-toggle="collapse" data-target="#navigation"
+        aria-controls="navigation-index" aria-label="Toggle navigation">
         <span class="navbar-toggler-bar navbar-kebab"></span>
         <span class="navbar-toggler-bar navbar-kebab"></span>
         <span class="navbar-toggler-bar navbar-kebab"></span>
@@ -37,44 +29,16 @@
               </button>
               <!-- You can choose types of search input -->
             </div>
-            <modal :show.sync="searchModalVisible"
-                   class="modal-search"
-                   id="searchModal"
-                   :centered="false"
-                   :show-close="true">
-              <input slot="header" v-model="searchQuery" type="text" class="form-control" id="inlineFormInputGroup" placeholder="SEARCH">
+            <modal :show.sync="searchModalVisible" class="modal-search" id="searchModal" :centered="false"
+              :show-close="true">
+              <input slot="header" v-model="searchQuery" type="text" class="form-control" id="inlineFormInputGroup"
+                placeholder="SEARCH">
             </modal>
-            <base-dropdown tag="li"
-                           :menu-on-right="!$rtl.isRTL"
-                           title-tag="a" class="nav-item">
-              <a slot="title" href="#" class="dropdown-toggle nav-link" data-toggle="dropdown" aria-expanded="true">
-                <div class="notification d-none d-lg-block d-xl-block"></div>
-                <i class="tim-icons icon-alert-circle-exc mt-1"></i>
-                <p class="d-lg-none">
-                  New Notifications
-                </p>
-              </a>
-              <li class="nav-link">
-                <a href="#" class="nav-item dropdown-item">Mike John responded to your email</a>
-              </li>
-              <li class="nav-link">
-                <a href="#" class="nav-item dropdown-item">You have 5 more tasks</a>
-              </li>
-              <li class="nav-link">
-                <a href="#" class="nav-item dropdown-item">Your friend Michael is in town</a>
-              </li>
-              <li class="nav-link">
-                <a href="#" class="nav-item dropdown-item">Another notification</a>
-              </li>
-              <li class="nav-link">
-                <a href="#" class="nav-item dropdown-item">Another one</a>
-              </li>
-            </base-dropdown>
-            <base-dropdown tag="li"
-                           :menu-on-right="!$rtl.isRTL"
-                           title-tag="a"
-                           class="nav-item"
-                           menu-classes="dropdown-navbar">
+            <notificationsdropdown ref="notificationsDropdown" @click="toggleNotificationsList"
+              :hasNotifications="notifications.length > 0"></notificationsdropdown>
+            <notificationslist v-if="showNotificationsList" :notifications="notifications"
+              @close="closeNotificationsList"></notificationslist>
+            <base-dropdown tag="li" title-tag="a" class="nav-item" menu-classes="dropdown-navbar">
               <a slot="title" href="#" class="dropdown-toggle nav-link" data-toggle="dropdown" aria-expanded="true">
                 <div class="photo">
                   <img src="img/FotouserPablo.jpg">
@@ -102,52 +66,77 @@
   </nav>
 </template>
 <script>
-  import { CollapseTransition } from 'vue2-transitions';
-  import Modal from '@/components/Modal';
 
-  export default {
-    components: {
-      CollapseTransition,
-      Modal
+const MAX_NOTIFICATIONS = 10;
+import { CollapseTransition } from 'vue2-transitions';
+import Modal from '@/components/Modal';
+import notificationsdropdown from '@/components/NotificationsDropdown';
+import notificationslist from '@/components/NotificationsList.vue';
+
+export default {
+  components: {
+    CollapseTransition,
+    Modal,
+    notificationsdropdown,
+    notificationslist
+  },
+  computed: {
+    routeName() {
+      const { name } = this.$route;
+      return this.capitalizeFirstLetter(name);
     },
-    computed: {
-      routeName() {
-        const { name } = this.$route;
-        return this.capitalizeFirstLetter(name);
-      },
-      isRTL() {
-        return this.$rtl.isRTL;
-      }
+  },
+  data() {
+    return {
+      activeNotifications: false,
+      showMenu: false,
+      searchModalVisible: false,
+      searchQuery: '',
+      showNotificationsList: false,
+      notifications: [],
+    };
+  },
+
+  created() {
+    this.$root.$on('new-notifications', this.handleNewNotifications);
+  },
+
+  destroyed() {
+    this.$root.$off('new-notifications', this.handleNewNotifications);
+  },
+
+  methods: {
+    capitalizeFirstLetter(string) {
+      return string.charAt(0).toUpperCase() + string.slice(1);
     },
-    data() {
-      return {
-        activeNotifications: false,
-        showMenu: false,
-        searchModalVisible: false,
-        searchQuery: ''
-      };
+    toggleNotificationDropDown() {
+      this.activeNotifications = !this.activeNotifications;
     },
-    methods: {
-      capitalizeFirstLetter(string) {
-        return string.charAt(0).toUpperCase() + string.slice(1);
-      },
-      toggleNotificationDropDown() {
-        this.activeNotifications = !this.activeNotifications;
-      },
-      closeDropDown() {
-        this.activeNotifications = false;
-      },
-      toggleSidebar() {
-        this.$sidebar.displaySidebar(!this.$sidebar.showSidebar);
-      },
-      hideSidebar() {
-        this.$sidebar.displaySidebar(false);
-      },
-      toggleMenu() {
-        this.showMenu = !this.showMenu;
-      }
-    }
-  };
+    closeDropDown() {
+      this.activeNotifications = false;
+    },
+    toggleSidebar() {
+      this.$sidebar.displaySidebar(!this.$sidebar.showSidebar);
+    },
+    hideSidebar() {
+      this.$sidebar.displaySidebar(false);
+    },
+    toggleMenu() {
+      this.showMenu = !this.showMenu;
+    },
+    handleNewNotifications(notifications) {
+      this.notifications = notifications;
+      const hasErrorNotifications = notifications.some(notification =>
+        notification.prefweb && notification.prefweb.healthy === 'Error'
+      );
+      this.$refs.notificationsDropdown.$emit('updateErrorStatus', hasErrorNotifications);
+    },
+    toggleNotificationsList() {
+      this.showNotificationsList = !this.showNotificationsList;
+    },
+    closeNotificationsList() {
+      this.showNotificationsList = false;
+    },
+  }
+};
 </script>
-<style>
-</style>

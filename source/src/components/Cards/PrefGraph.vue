@@ -18,13 +18,16 @@ export default {
         errorCount: 'updateChart',
         successCount: 'updateChart'
     },
+
     mounted() {
         this.renderChart();
         window.addEventListener('resize', this.renderChart);
     },
+
     beforeDestroy() {
         window.removeEventListener('resize', this.renderChart);
     },
+
     methods: {
         colorCharts() {
             const ctx = this.$refs.chartCanvas.getContext('2d');
@@ -37,6 +40,7 @@ export default {
 
             return { gradient_success, gradient_error };
         },
+
         instanceChart() {
             const ctx = this.$refs.chartCanvas.getContext('2d');
             const { gradient_success, gradient_error } = this.colorCharts();
@@ -87,12 +91,14 @@ export default {
                     }
                 }
             });
-            
+
             return this.chartInstance;
         },
+
         renderChart() {
-            this.instanceChart(); 
+            this.instanceChart();
         },
+        
         updateChart() {
             if (this.chartInstance) {
                 this.chartInstance.data.datasets[0].data = [this.successCount, this.errorCount];
