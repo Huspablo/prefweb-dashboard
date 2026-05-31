@@ -1,7 +1,34 @@
 {
+  "name": "preference-dashboard",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Preference SL PrefWeb status dashboard",
+  "author": "Pablo Segarra <huspablo11@gmail.com>",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src --ext .vue,.js --fix"
+  },
   "dependencies": {
-    "chartjs-plugin-labels": "^1.1.0",
-    "highcharts": "^11.1.0",
-    "vue-chartkick": "^1.1.0"
-  }
+    "chart.js": "^4.4.4",
+    "chartjs-plugin-datalabels": "^2.2.0",
+    "mitt": "^3.0.1",
+    "vue": "^3.4.38",
+    "vue-i18n": "^11.4.4",
+    "vue-router": "^4.4.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.1.2",
+    "eslint": "^8.57.0",
+    "eslint-plugin-vue": "^9.27.0",
+    "sass": "^1.77.8",
+    "vite": "^5.4.2"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not ie <= 11"
+  ],
+  "license": "ISC"
 }

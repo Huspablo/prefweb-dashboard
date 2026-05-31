@@ -1,0 +1,20 @@
+{
+  "name": "preference-dashboard",
+  "short_name": "preference-dashboard",
+  "icons": [
+    {
+      "src": "./img/icon_preference.jpg",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./img/icon_preference.jpg",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#f47a29"
+}

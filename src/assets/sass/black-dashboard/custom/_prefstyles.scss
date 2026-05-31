@@ -1,0 +1,290 @@
+// ============================================================
+// Preference PrefWeb Status Dashboard — Custom Styles
+// ============================================================
+
+// ── Shared card base ──────────────────────────────────────
+%pref-card {
+  padding: 1rem;
+  background-color: $prefcardcol;
+  border-radius: $border-radius-lg;
+}
+
+// ── PrefStatus sidebar ────────────────────────────────────
+.prefstatus {
+  @extend %pref-card;
+  height: 100%;
+
+  .pref-status-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+
+    .i-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+    }
+  }
+
+  .prefstatuslist {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 5px;
+    max-height: 220px;
+    overflow: hidden;
+    transition: max-height 0.2s ease;
+
+    &:hover {
+      overflow: auto;
+      max-height: 400px;
+    }
+
+    @media (min-width: 992px) {
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      max-height: calc(100vh - 280px);
+
+      &:hover {
+        max-height: calc(100vh - 280px);
+      }
+    }
+  }
+
+  // Status box
+  .status_color {
+    padding: 5px 4px;
+    font-size: 0.7rem;
+    text-align: center;
+    border-radius: 4px;
+    cursor: pointer;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fs-2 { font-size: larger; }
+
+  // Entry animation
+  .animate-entry {
+    opacity: 0;
+    animation: fade-in-up 0.4s ease-in-out forwards;
+  }
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  // Hover lift
+  .box-animation {
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+
+    &:hover,
+    &:focus {
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+      transform: scale(1.08);
+      opacity: 1;
+    }
+  }
+
+  // Color states
+  .grey {
+    background-color: $dark-background;
+    color: $white;
+    opacity: 0.8;
+  }
+
+  .green {
+    background: linear-gradient(135deg, #37c786 0%, #6eff89 100%);
+    color: #0d2b14;
+    opacity: 0.88;
+  }
+
+  .red {
+    background: linear-gradient(135deg, #ff2e00 0%, #ff6030 100%);
+    color: #fff;
+    opacity: 0.9;
+    animation: pulse-red 0.8s ease-in-out alternate infinite;
+  }
+
+  @keyframes pulse-red {
+    from { transform: scale(1);    box-shadow: 0 0 0 0 rgba(255, 46, 0, 0); }
+    to   { transform: scale(1.04); box-shadow: 0 0 8px 2px rgba(255, 46, 0, 0.4); }
+  }
+
+  a          { color: $white; }
+  a:hover    { color: $link-color; }
+}
+
+// ── PrefGraph ─────────────────────────────────────────────
+.prefgraph {
+  @extend %pref-card;
+  height: 100%;
+}
+
+.canvas-div {
+  position: relative;
+  height: 260px;
+  min-height: 180px;
+  width: 100%;
+}
+
+// ── Icon colours ──────────────────────────────────────────
+.green-icon { color: $green; }
+.red-icon   { color: $danger-states; }
+.blue-icon  { color: $blue; }
+
+// ── PrefNotifications ─────────────────────────────────────
+.prefnotifications {
+  @extend %pref-card;
+
+  .alert-list {
+    max-height: 280px;
+    overflow-y: auto;
+
+    @media (min-width: 992px) {
+      max-height: 360px;
+    }
+  }
+}
+
+.white-line { background-color: $white; }
+
+.prefalert {
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.6rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.prefalert-danger {
+  border: 1px solid $danger;
+  color: $danger;
+  background: rgba($danger, 0.08);
+}
+
+.prefalert-warning {
+  border: 1px solid $warning;
+  color: $warning;
+  background: rgba($warning, 0.08);
+}
+
+.prefalert-success {
+  border: 1px solid $success-states;
+  color: $success-states;
+  background: rgba($success-states, 0.08);
+}
+
+// ── PrefData (Statistics) ─────────────────────────────────
+.prefdata {
+  @extend %pref-card;
+  height: 100%;
+
+  // KPI stat cards
+  .stat-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 0.6rem 0.4rem;
+    text-align: center;
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.65;
+      margin-top: 2px;
+    }
+  }
+
+  .stats-canvas-div {
+    position: relative;
+    height: 170px;
+    width: 100%;
+  }
+
+  // Top-failing services list
+  .top-failing-list {
+    .tf-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.78rem;
+
+      &:last-child { border-bottom: none; }
+
+      .tf-bar-wrap {
+        flex: 1;
+        margin: 0 0.5rem;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 3px;
+        overflow: hidden;
+
+        .tf-bar {
+          height: 100%;
+          background: linear-gradient(90deg, #ff4800, #ff2e00);
+          border-radius: 3px;
+          transition: width 0.4s ease;
+        }
+      }
+
+      .tf-count {
+        font-size: 0.7rem;
+        opacity: 0.6;
+        min-width: 28px;
+        text-align: right;
+      }
+    }
+  }
+
+  .section-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.5;
+    margin: 0.75rem 0 0.3rem;
+  }
+}
+
+// ── NotificationsDropdown ─────────────────────────────────
+.notification-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1050;
+  padding: 0.75rem;
+  background-color: $card-stats-gray;
+  border-radius: 8px;
+  width: max-content;
+  max-width: 340px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.close-button {
+  border: none;
+  background-color: $orange;
+  border-radius: 4px;
+}
+
+// ── Utility ───────────────────────────────────────────────
+.icon-font-20     { font-size: 20px !important; }
+.cursor-pointer   { cursor: pointer; }
+.font-size-x-large { font-size: large; }
+.text-red         { color: #ff4800 !important; }
+
+// ── Transition ────────────────────────────────────────────
+.fade-enter-active,
+.fade-leave-active { transition: opacity 0.4s ease; }
+.fade-enter-from,
+.fade-leave-to     { opacity: 0; }

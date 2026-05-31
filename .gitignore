@@ -1,7 +1,12 @@
 .DS_Store
 node_modules/
-package-lock.json
 yarn.lock
 npm-debug.log
 .idea/
 dist/
+.env.local
+.env.*.local
+*.log
+# Legacy Vue CLI / webpack config (replaced by Vite)
+vue.config.js
+.babelrc
